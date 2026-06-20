@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"d:\\\\UNIVERSIDAD UNSAAC\\\\7° SEMESTRE\\\\ALGORITMOS AVANZADOS\\\\PROYECTO\\\\REPLICA DE LOS PROYECTOS\\\\PAPER N°01\" -File | Where-Object { $_.Extension -in @\\('.csv', '.txt', '.png', '.jpg', '.json', '.log'\\) } | Select-Object Name, Length)"
+    ]
+  }
+}

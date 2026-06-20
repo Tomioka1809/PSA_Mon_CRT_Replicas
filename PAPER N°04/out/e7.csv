@@ -1,0 +1,4 @@
+Experiment,Constant-Time Trace,Verdict
+Sliding Window,PASS,SÍ
+Montgomery Subtraction,PASS,SÍ
+Karatsuba Signs,PASS,SÍ

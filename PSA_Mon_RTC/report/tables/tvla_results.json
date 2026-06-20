@@ -1,0 +1,92 @@
+[
+    {
+        "variant": "RtL",
+        "mean_A_ms": 15.390679221000001,
+        "mean_B_ms": 15.447458915999999,
+        "max_abs_t_value": 0.0,
+        "passed": true,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Fixed"
+    },
+    {
+        "variant": "PPE",
+        "mean_A_ms": 13.531429622,
+        "mean_B_ms": 13.64011997,
+        "max_abs_t_value": 3.4324020550600136,
+        "passed": true,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Fixed"
+    },
+    {
+        "variant": "PSA",
+        "mean_A_ms": 11.020024332,
+        "mean_B_ms": 10.922439532,
+        "max_abs_t_value": 2.9082210225067078,
+        "passed": true,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Fixed"
+    },
+    {
+        "variant": "PSA-Montgomery",
+        "mean_A_ms": 17.499551288,
+        "mean_B_ms": 17.487758589000002,
+        "max_abs_t_value": 3.125971397247616,
+        "passed": true,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Fixed"
+    },
+    {
+        "variant": "PSA-Montgomery-CRT",
+        "mean_A_ms": 10.134539669,
+        "mean_B_ms": 10.053381708,
+        "max_abs_t_value": 3.5876253973301084,
+        "passed": true,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Fixed"
+    },
+    {
+        "variant": "RtL",
+        "mean_A_ms": 9.0204495,
+        "mean_B_ms": 9.053315983,
+        "max_abs_t_value": 100.27081862139961,
+        "passed": false,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Random"
+    },
+    {
+        "variant": "PPE",
+        "mean_A_ms": 12.651585107999999,
+        "mean_B_ms": 12.736261812,
+        "max_abs_t_value": 4.350707558843345,
+        "passed": true,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Random"
+    },
+    {
+        "variant": "PSA",
+        "mean_A_ms": 10.536216329,
+        "mean_B_ms": 10.60414738,
+        "max_abs_t_value": 4.350707558843345,
+        "passed": true,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Random"
+    },
+    {
+        "variant": "PSA-Montgomery",
+        "mean_A_ms": 17.868986817000003,
+        "mean_B_ms": 17.776207451,
+        "max_abs_t_value": 7.070982079387559,
+        "passed": false,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Random"
+    },
+    {
+        "variant": "PSA-Montgomery-CRT",
+        "mean_A_ms": 12.221733073000001,
+        "mean_B_ms": 12.237406837,
+        "max_abs_t_value": 3.4344277187162087,
+        "passed": true,
+        "num_traces": 1000,
+        "test_type": "Fixed vs Random"
+    }
+]

@@ -1,0 +1,4 @@
+Profile,Bits,Mul WM,Sqr WM,WM Speedup %,Mul Cycles,Sqr Cycles,Cycle Speedup %,Paper Target %
+F1611,64,16.0,10.0,37.50,206.89,174.04,18.87,23.0
+F2618,64,16.0,10.0,37.50,186.14,158.38,17.53,22.0
+F5529,128,16.0,10.0,37.50,462.06,453.06,1.99,2.0

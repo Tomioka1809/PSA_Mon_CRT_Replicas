@@ -1,0 +1,6 @@
+Metric,Operand Scanning,Karatsuba (base=1),Ratio
+wm,16.0,9.0,0.56
+as,32.0,144.0,4.50
+wr,20.0,238.0,11.90
+rd,36.0,391.0,10.86
+cycles,206.89,671.15,3.24

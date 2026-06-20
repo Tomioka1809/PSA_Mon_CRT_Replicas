@@ -1,0 +1,30 @@
+{
+    "wall_time": {
+        "available": true,
+        "source": "time.perf_counter_ns"
+    },
+    "op_counter": {
+        "available": true,
+        "source": "bench.op_counter"
+    },
+    "cpu": {
+        "count": 8,
+        "frequency": {
+            "current": 1686.651,
+            "min": 400.0,
+            "max": 4200.0
+        }
+    },
+    "intel_pcm": {
+        "available": false,
+        "reason": "command/library not found"
+    },
+    "perf_stat": {
+        "available": false,
+        "reason": "command not found"
+    },
+    "rapl_energy": {
+        "available": false,
+        "reason": "Permission denied"
+    }
+}
