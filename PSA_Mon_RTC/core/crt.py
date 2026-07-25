@@ -20,13 +20,17 @@ def psa_montgomery_crt(C, p, q, dp, dq, h, e=None, n=None, seed=None, return_tra
     
     seed_p = None
     seed_q = None
+    seed_blind = None
     if seed is not None:
         seed_p = seed
-        seed_q = seed ^ 0x5A5A5A5A  # Independent deterministic seed
-        
+        seed_q = seed ^ 0x5A5A5A5A      # Independent deterministic seed
+        seed_blind = seed ^ 0xC3C3C3C3  # Independent from seed_p/seed_q: the blinding
+                                         # factor r must not be derivable from the same
+                                         # seed as the p-branch's bit permutation.
+
     # --- MESSAGE BLINDING ---
     if e is not None and n is not None:
-        rng = random.Random(seed_p) if seed_p else random
+        rng = random.Random(seed_blind) if seed_blind else random
         r = gmpy2.mpz(rng.randint(2, int(n) - 1))
         r_inv = gmpy2.invert(r, n)
         # C_blind = C * r^e mod n

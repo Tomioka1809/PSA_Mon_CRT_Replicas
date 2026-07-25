@@ -61,9 +61,13 @@ def plot_1_costo(df):
         yval = bar.get_height()
         plt.text(bar.get_x() + bar.get_width()/2.0, yval + 100, f"{int(round(yval))}", ha='center', va='bottom', fontsize=11)
         
-    # Add annotation
+    # Add annotation (speedup computed from the data, not hardcoded, so it can't
+    # go stale if the dataset/seed is regenerated)
+    w_psa = df_all.loc[df_all['Variant'] == 'PSA', 'W.Total'].iloc[0]
+    w_crt = df_all.loc[df_all['Variant'] == 'PSA-Montgomery-CRT', 'W.Total'].iloc[0]
+    speedup_wops = w_psa / w_crt
     plt.annotate(
-        '1.99x más barato\nque PSA estándar',
+        f'{speedup_wops:.2f}x más barato\nque PSA estándar',
         xy=(4, 1600), xycoords='data',
         xytext=(3.3, 4500), textcoords='data',
         arrowprops=dict(arrowstyle="->", color='#1e8449', lw=2),
