@@ -48,11 +48,12 @@ def psa(A, x, n, seed=None, return_trace=False):
             L0.append(i)
             
     # Stage 4: Accumulation (Branchless loop of length |L1| = HW(x))
+    bits_len = int(n.bit_length())
     C = gmpy2.mpz(1)
     trace = []
     for idx in L1:
         C = (C * Av_permuted[idx]) % n
-        count_multiply(bits=m)
+        count_multiply(bits=bits_len)
         if return_trace: trace.append(gmpy2.popcount(C))
         
     if return_trace: return C, trace
