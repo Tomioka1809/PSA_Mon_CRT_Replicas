@@ -1,8 +1,8 @@
 [
     {
         "variant": "RtL",
-        "mean_A_ms": 5.351768408,
-        "mean_B_ms": 5.3695284160000005,
+        "mean_A_ms": 6.271249473,
+        "mean_B_ms": 6.2818011480000004,
         "max_abs_t_value": 0.0,
         "passed": true,
         "num_traces": 1000,
@@ -10,8 +10,8 @@
     },
     {
         "variant": "PPE",
-        "mean_A_ms": 6.069848906000001,
-        "mean_B_ms": 6.0410603720000005,
+        "mean_A_ms": 6.719132628,
+        "mean_B_ms": 6.7364030669999995,
         "max_abs_t_value": 3.4324020550600136,
         "passed": true,
         "num_traces": 1000,
@@ -19,8 +19,8 @@
     },
     {
         "variant": "PSA",
-        "mean_A_ms": 6.1692222050000005,
-        "mean_B_ms": 6.091752446,
+        "mean_A_ms": 7.374478758,
+        "mean_B_ms": 7.355837187,
         "max_abs_t_value": 2.9082210225067078,
         "passed": true,
         "num_traces": 1000,
@@ -28,8 +28,8 @@
     },
     {
         "variant": "PSA-Montgomery",
-        "mean_A_ms": 9.865555506,
-        "mean_B_ms": 9.843750001,
+        "mean_A_ms": 11.999181005,
+        "mean_B_ms": 12.04900586,
         "max_abs_t_value": 3.125971397247616,
         "passed": true,
         "num_traces": 1000,
@@ -37,17 +37,17 @@
     },
     {
         "variant": "PSA-Montgomery-CRT",
-        "mean_A_ms": 6.365470974000001,
-        "mean_B_ms": 6.433271539,
-        "max_abs_t_value": 3.5876253973301084,
+        "mean_A_ms": 7.336261,
+        "mean_B_ms": 7.326699074,
+        "max_abs_t_value": 3.563884230130094,
         "passed": true,
         "num_traces": 1000,
         "test_type": "Fixed vs Fixed"
     },
     {
         "variant": "RtL",
-        "mean_A_ms": 5.231310105,
-        "mean_B_ms": 5.228652616000001,
+        "mean_A_ms": 7.244038239,
+        "mean_B_ms": 7.222468273,
         "max_abs_t_value": 100.27081862139961,
         "passed": false,
         "num_traces": 1000,
@@ -55,8 +55,8 @@
     },
     {
         "variant": "PPE",
-        "mean_A_ms": 6.136916899,
-        "mean_B_ms": 6.098239672,
+        "mean_A_ms": 7.44905571,
+        "mean_B_ms": 7.471025121,
         "max_abs_t_value": 4.350707558843345,
         "passed": true,
         "num_traces": 1000,
@@ -64,8 +64,8 @@
     },
     {
         "variant": "PSA",
-        "mean_A_ms": 6.0301918080000005,
-        "mean_B_ms": 6.091083708999999,
+        "mean_A_ms": 7.3862288540000005,
+        "mean_B_ms": 7.392671251,
         "max_abs_t_value": 4.350707558843345,
         "passed": true,
         "num_traces": 1000,
@@ -73,8 +73,8 @@
     },
     {
         "variant": "PSA-Montgomery",
-        "mean_A_ms": 9.591047456,
-        "mean_B_ms": 9.592973662,
+        "mean_A_ms": 11.410065816,
+        "mean_B_ms": 11.37436113,
         "max_abs_t_value": 7.070982079387559,
         "passed": false,
         "num_traces": 1000,
@@ -82,9 +82,9 @@
     },
     {
         "variant": "PSA-Montgomery-CRT",
-        "mean_A_ms": 6.15546716,
-        "mean_B_ms": 6.103542559999999,
-        "max_abs_t_value": 3.4344277187162087,
+        "mean_A_ms": 6.652791372,
+        "mean_B_ms": 6.643538508000001,
+        "max_abs_t_value": 3.5205533243627936,
         "passed": true,
         "num_traces": 1000,
         "test_type": "Fixed vs Random"

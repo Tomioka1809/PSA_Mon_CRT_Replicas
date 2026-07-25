@@ -8,11 +8,11 @@
         "source": "bench.op_counter"
     },
     "cpu": {
-        "count": 16,
+        "count": 8,
         "frequency": {
-            "current": 3194.0040000000004,
-            "min": 0.0,
-            "max": 0.0
+            "current": 2268.503625,
+            "min": 400.0,
+            "max": 4200.0
         }
     },
     "intel_pcm": {
@@ -25,6 +25,6 @@
     },
     "rapl_energy": {
         "available": false,
-        "reason": "permission denied or file not found"
+        "reason": "Permission denied"
     }
 }
