@@ -21,22 +21,37 @@ Cada experimento es un script individual que puedes ejecutar para validar las pa
 - **E3 (`e3.py`)**: Análisis de Rendimiento y visualización del costo en multiplicaciones y tiempo (genera una gráfica comparativa).
 - **E4 (`e4.py`) a E6 (`e6.py`)**: Experimentos adicionales que prueban el efecto del ruido, ataques a factores, etc.
 
-## Instalación y Configuración (Linux)
+## Instalación y Configuración
 
-Debido a que Arch Linux usa entornos administrados (PEP 668), se debe usar un entorno virtual.
+En distribuciones con entornos administrados (p. ej. Arch Linux, PEP 668) es obligatorio
+usar un entorno virtual; en el resto de los sistemas es igual de recomendable para
+aislar las dependencias.
 
-1. **Crear y activar un entorno virtual:**
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
+**Linux / macOS:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-2. **Instalar dependencias:**
-   Todas las dependencias están listadas en el archivo `requirements.txt`.
-   ```bash
-   pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
+**Windows (cmd):**
+```cmd
+python -m venv .venv
+.venv\Scripts\activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Todas las dependencias están listadas en `requirements.txt`.
 
 ## Ejecución
 

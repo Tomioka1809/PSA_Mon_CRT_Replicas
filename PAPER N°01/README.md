@@ -25,25 +25,34 @@ El proyecto requiere **Python 3** y las siguientes bibliotecas, las cuales está
 - `scipy`
 - `psutil`
 
-## Instalación y Configuración (Linux)
+## Instalación y Configuración
 
-Se recomienda utilizar un entorno virtual para instalar las dependencias de manera aislada.
+Se recomienda utilizar un entorno virtual (`.venv`) para instalar las dependencias de
+manera aislada.
 
-1. **Crear el entorno virtual**:
-   ```bash
-   python3 -m venv venv
-   ```
+**Linux / macOS:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-2. **Activar el entorno virtual**:
-   ```bash
-   source venv/bin/activate
-   ```
+**Windows (cmd):**
+```cmd
+python -m venv .venv
+.venv\Scripts\activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-3. **Instalar dependencias**:
-   ```bash
-   pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+```
 
 ## Ejecución
 
