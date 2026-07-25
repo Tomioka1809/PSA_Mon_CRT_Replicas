@@ -33,13 +33,38 @@ psa_montgomery_crt/
 ## Setup & Execution
 
 ### 1. Requirements
-Ensure Python 3.9+ is installed. A virtual environment has already been configured in `venv/` with all dependencies. If you need to recreate the environment or install dependencies globally, you can use the newly added `requirements.txt` file:
+Ensure Python 3.9+ is installed. This project expects its dependencies in a `.venv/`
+virtual environment. If `.venv/` doesn't exist yet (or you need to recreate it), create
+it and install `requirements.txt` into it:
 
+**Linux / macOS:**
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**Windows (cmd):**
+```cmd
+python -m venv .venv
+.venv\Scripts\activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
 The core required libraries are: `gmpy2`, `numpy`, `pandas`, `scipy`, `matplotlib`, `psutil`, and `tabulate`.
+
+> On Windows, replace `.venv/bin/python3` with `.venv\Scripts\python.exe` in every
+> command shown below (steps 2-7).
 
 ### 2. Generate Parameters & Keypair
 To regenerate base parameters and the RSA-2048 keypair, run:

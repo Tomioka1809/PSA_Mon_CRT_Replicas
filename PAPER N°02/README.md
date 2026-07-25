@@ -20,17 +20,28 @@ El proyecto requiere Python 3 y las siguientes dependencias:
 
 ## Instalación
 
-1.  Crea un entorno virtual (opcional pero recomendado):
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # En Linux/Mac
-    # venv\Scripts\activate   # En Windows
-    ```
+Se recomienda usar un entorno virtual (`.venv`), aunque es opcional.
 
-2.  Instala las dependencias necesarias:
-    ```bash
-    pip install -r requirements.txt
-    ```
+**Linux / macOS:**
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Windows (cmd):**
+```cmd
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
 ## Uso
 

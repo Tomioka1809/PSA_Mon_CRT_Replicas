@@ -27,11 +27,26 @@ A Python-based framework for evaluating and benchmarking cryptographic operation
 
 ## Installation
 
-We recommend using a virtual environment. To install the required dependencies, run:
+We recommend using a virtual environment (`.venv`) to install the required dependencies.
 
+**Linux / macOS:**
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Linux/macOS
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Windows (cmd):**
+```cmd
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
