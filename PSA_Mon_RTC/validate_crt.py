@@ -35,18 +35,18 @@ def main():
     M_dec_std = psa_montgomery(C, d, n, seed=seed)
     assert M_dec_std == M, "Standard decryption failed!"
     
-    std_sq, std_mul = op_counter.get_counts()
-    std_wsq, std_wmul = op_counter.get_weighted_counts()
-    std_total_w = std_wsq + std_wmul
+    std_sq, std_mul, std_red, std_gar = op_counter.get_counts()
+    std_wsq, std_wmul, std_wred, std_wgar = op_counter.get_weighted_counts()
+    std_total_w = std_wsq + std_wmul + std_wred + std_wgar
     
     # 2. Run PSA-Montgomery-CRT (two 1024-bit subexponentiations)
     op_counter.reset()
     M_dec_crt = psa_montgomery_crt(C, p, q, dp, dq, h, seed=seed)
     assert M_dec_crt == M, "CRT decryption failed!"
     
-    crt_sq, crt_mul = op_counter.get_counts()
-    crt_wsq, crt_wmul = op_counter.get_weighted_counts()
-    crt_total_w = crt_wsq + crt_wmul
+    crt_sq, crt_mul, crt_red, crt_gar = op_counter.get_counts()
+    crt_wsq, crt_wmul, crt_wred, crt_wgar = op_counter.get_weighted_counts()
+    crt_total_w = crt_wsq + crt_wmul + crt_wred + crt_wgar
     
     ratio = crt_total_w / std_total_w if std_total_w > 0 else 0
     

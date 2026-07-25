@@ -49,14 +49,16 @@ def run_benchmark_suite(C, keys_dict, num_trials, seed=42):
             t1 = time.perf_counter_ns()
             times.append(t1 - t0)
             
-        sq_raw, mul_raw = op_counter.get_counts()
-        sq_w, mul_w = op_counter.get_weighted_counts()
+        sq_raw, mul_raw, red_raw, gar_raw = op_counter.get_counts()
+        sq_w, mul_w, red_w, gar_w = op_counter.get_weighted_counts()
         
         # Average per trial
         avg_sq = sq_raw / num_trials
         avg_mul = mul_raw / num_trials
         avg_wsq = sq_w / num_trials
         avg_wmul = mul_w / num_trials
+        avg_wred = red_w / num_trials
+        avg_wgar = gar_w / num_trials
         
         mean_time = np.mean(times) / 1e6  # ms
         std_time = np.std(times) / 1e6    # ms
@@ -70,7 +72,7 @@ def run_benchmark_suite(C, keys_dict, num_trials, seed=42):
             "Avg Mults": avg_mul,
             "Avg Weighted Squares": avg_wsq,
             "Avg Weighted Mults": avg_wmul,
-            "Avg Total Weighted Ops": avg_wsq + avg_wmul
+            "Avg Total Weighted Ops": avg_wsq + avg_wmul + avg_wred + avg_wgar
         })
         
     return pd.DataFrame(results)

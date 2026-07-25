@@ -25,7 +25,7 @@ def main():
     assert result == expected, "RtL modular exponentiation returned incorrect result!"
     
     # Get operation counts
-    squares, multiplications = op_counter.get_counts()
+    squares, multiplications, reductions, garner_ops = op_counter.get_counts()
     
     print("--- RtL (Algoritmo 1) Validation ---")
     print(f"Correctness: MATCHES pow(A, x, p)")

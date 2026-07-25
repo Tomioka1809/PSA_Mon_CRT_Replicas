@@ -26,14 +26,14 @@ def main():
     op_counter.reset()
     res_psa = psa(A, x, p, seed=seed)
     assert res_psa == expected
-    sq_psa, mul_psa = op_counter.get_counts()
+    sq_psa, mul_psa, red_psa, gar_psa = op_counter.get_counts()
     print(f"Standard PSA: correctness = OK, squares = {sq_psa}, multiplications = {mul_psa}")
     
     # Run PSA-Montgomery
     op_counter.reset()
     res_psam = psa_montgomery(A, x, p, seed=seed)
     assert res_psam == expected, "PSA-Montgomery returned incorrect result!"
-    sq_psam, mul_psam = op_counter.get_counts()
+    sq_psam, mul_psam, red_psam, gar_psam = op_counter.get_counts()
     print(f"PSA-Montgomery: correctness = OK, squares = {sq_psam}, multiplications = {mul_psam}")
     
     # Compare
