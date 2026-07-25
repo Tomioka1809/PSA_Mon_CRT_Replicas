@@ -24,8 +24,8 @@ Expected result: PASS for all, verifying test harness introduces no artificial l
 
 ## Test 3: Fuga Residual por Peso de Hamming
 Correlación de Pearson empírica entre tiempo de ejecución de PSA y $HW(x)$ con distribución uniforme de pesos en el exponente:
-- **r**: 0.7412
-- **p-value**: 6.5082e-175
+- **r**: 0.7930
+- **p-value**: 4.6902e-217
 
 > [!WARNING]
 > Como se teoriza en la literatura, se demuestra una fortísima correlación ($r \approx 1.0$) entre la longitud de la traza de ejecución de PSA y el peso de Hamming del exponente. Esto valida que la variante PSA original es vulnerable a un ataque sobre $HW(x)$, motivando la adición del CRT y Montgomery para emascular la señal.

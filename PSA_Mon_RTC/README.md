@@ -44,39 +44,39 @@ The core required libraries are: `gmpy2`, `numpy`, `pandas`, `scipy`, `matplotli
 ### 2. Generate Parameters & Keypair
 To regenerate base parameters and the RSA-2048 keypair, run:
 ```bash
-venv/bin/python3 generate_params.py
+.venv/bin/python3 generate_params.py
 ```
 
 ### 3. Generate Synthetic Dataset
 To regenerate the synthetic evaluation dataset:
 ```bash
-venv/bin/python3 generate_synthetic_dataset.py
+.venv/bin/python3 generate_synthetic_dataset.py
 ```
 
 ### 4. Run Synthetic Dataset Evaluation
 To evaluate all 5 variants across the 300 synthetic cases:
 ```bash
-PYTHONPATH=. venv/bin/python3 evaluate_synthetic.py
+PYTHONPATH=. .venv/bin/python3 evaluate_synthetic.py
 ```
 This checks correctness, timings, and computes aggregates. The summary table is saved to `report/tables/synthetic_evaluation.md`.
 
 ### 5. Run Performance Benchmarks
 To run the performance suite of 100 and 1000 trials:
 ```bash
-PYTHONPATH=. venv/bin/python3 bench/runner.py
+PYTHONPATH=. .venv/bin/python3 bench/runner.py
 ```
 The resulting comparison tables are saved to `report/tables/benchmark_results.md`.
 
 ### 6. Run TVLA Assessment
 To run the timing leak test (Welch's t-test with fixed vs. random inputs, $N=1000$):
 ```bash
-PYTHONPATH=. venv/bin/python3 tvla/tvla.py
+PYTHONPATH=. .venv/bin/python3 tvla/tvla.py
 ```
 Outputs are written to `report/tables/tvla_summary.md` and `resultados/tvla_results.json`.
 
 ### 7. Generate Plots
 To regenerate the performance and security charts:
 ```bash
-PYTHONPATH=. venv/bin/python3 report/generate_plots.py
+PYTHONPATH=. .venv/bin/python3 report/generate_plots.py
 ```
 Plots are saved to `report/figures/`.

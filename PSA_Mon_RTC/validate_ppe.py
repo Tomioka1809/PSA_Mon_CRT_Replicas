@@ -25,7 +25,7 @@ def main():
         result = ppe(A, x, p, seed=seed)
         
         assert result == expected, f"PPE failed for seed {seed}!"
-        squares, multiplications = op_counter.get_counts()
+        squares, multiplications, reductions, garner_ops = op_counter.get_counts()
         print(f"Seed {seed:3d}: correctness = OK, squares = {squares}, multiplications = {multiplications}")
 
 if __name__ == "__main__":
