@@ -1,31 +1,31 @@
 # PAPER N°03 - RSA Sliding Window, Blinding & Side-Channel Attacks
 
-Este proyecto contiene una serie de scripts y experimentos (E1 a E6) enfocados en analizar la implementación de RSA-CRT utilizando la técnica de exponenciación **Sliding Window** y protección por **Blinding**. Además, se evalúan diferentes escenarios de ataque y rendimiento asociados a implementaciones criptográficas.
+This project contains a series of scripts and experiments (E1 to E6) focused on analyzing the RSA-CRT implementation using the **Sliding Window** exponentiation technique and **Blinding** protection. It also evaluates different attack and performance scenarios associated with cryptographic implementations.
 
-## Módulos Principales
+## Main Modules
 
-- `keys.py`: Generación de claves RSA-CRT (usando `sympy`).
-- `sliding_window.py`: Implementación del algoritmo de exponenciación Sliding Window.
-- `blinding.py`: Aplicación de técnicas de Blinding para prevenir ataques de canal lateral.
-- `reversing.py`: Algoritmos para intentar la recuperación de bits de claves.
-- `cf_attack.py`: Implementación del ataque de fracciones continuas (Continued Fraction Attack).
-- `heninger_shacham.py`: Implementación de Branch and Prune (Heninger-Shacham).
-- `trace_noise.py`: Inserción de ruido en trazas simuladas.
+- `keys.py`: RSA-CRT key generation (using `sympy`).
+- `sliding_window.py`: Implementation of the Sliding Window exponentiation algorithm.
+- `blinding.py`: Application of Blinding techniques to prevent side-channel attacks.
+- `reversing.py`: Algorithms for attempting key bit recovery.
+- `cf_attack.py`: Implementation of the Continued Fraction Attack.
+- `heninger_shacham.py`: Implementation of Branch and Prune (Heninger-Shacham).
+- `trace_noise.py`: Noise insertion into simulated traces.
 
-## Experimentos
+## Experiments
 
-Cada experimento es un script individual que puedes ejecutar para validar las partes teóricas y matemáticas:
+Each experiment is a standalone script you can run to validate the theoretical and mathematical parts:
 
-- **E1 (`e1.py`)**: Validación del algoritmo Sliding Window (comprobación de secuencias S-M).
-- **E2 (`e2.py`)**: Evaluación de la tasa de recuperación de bits (Reversing) frente a diferentes tamaños de ventana `w`.
-- **E3 (`e3.py`)**: Análisis de Rendimiento y visualización del costo en multiplicaciones y tiempo (genera una gráfica comparativa).
-- **E4 (`e4.py`) a E6 (`e6.py`)**: Experimentos adicionales que prueban el efecto del ruido, ataques a factores, etc.
+- **E1 (`e1.py`)**: Validation of the Sliding Window algorithm (S-M sequence check).
+- **E2 (`e2.py`)**: Evaluation of the bit recovery (Reversing) rate against different window sizes `w`.
+- **E3 (`e3.py`)**: Performance analysis and visualization of the cost in multiplications and time (generates a comparative plot).
+- **E4 (`e4.py`) to E6 (`e6.py`)**: Additional experiments testing the effect of noise, attacks on factors, etc.
 
-## Instalación y Configuración
+## Installation and Setup
 
-En distribuciones con entornos administrados (p. ej. Arch Linux, PEP 668) es obligatorio
-usar un entorno virtual; en el resto de los sistemas es igual de recomendable para
-aislar las dependencias.
+On distributions with managed environments (e.g. Arch Linux, PEP 668) using a virtual
+environment is mandatory; on other systems it is equally recommended in order to isolate
+the dependencies.
 
 **Linux / macOS:**
 ```bash
@@ -51,14 +51,14 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Todas las dependencias están listadas en `requirements.txt`.
+All dependencies are listed in `requirements.txt`.
 
-## Ejecución
+## Execution
 
-Una vez que el entorno virtual esté activado y las dependencias instaladas, puedes correr cualquier experimento individualmente.
+Once the virtual environment is activated and the dependencies are installed, you can run any experiment individually.
 
-Por ejemplo, para correr el experimento de rendimiento:
+For example, to run the performance experiment:
 ```bash
 python e3.py
 ```
-*(Nota: Este experimento generará o actualizará archivos de gráficos locales como `figura_3_replica.png` o `figura_5_replica.png`).*
+*(Note: This experiment will generate or update local plot files such as `figura_3_replica.png` or `figura_5_replica.png`.)*

@@ -1,34 +1,34 @@
-# Evaluador de Algoritmos de Exponenciación y TVLA
+# Exponentiation Algorithm Evaluator and TVLA
 
-Este proyecto es una herramienta de benchmarking y análisis de seguridad para algoritmos de exponenciación modular utilizados en criptografía. Se evalúan y comparan tres algoritmos diferentes:
+This project is a benchmarking and security analysis tool for modular exponentiation algorithms used in cryptography. Three different algorithms are evaluated and compared:
 - **RtL (Right-to-Left)**
 - **PPE**
 - **PSA**
 
-El análisis incluye verificación de correctitud, pruebas de rendimiento en tiempo de ejecución y evaluación de la resistencia a ataques de canal lateral a través de la metodología **TVLA (Test Vector Leakage Assessment)**. Adicionalmente, el proyecto genera métricas de hardware simuladas.
+The analysis includes correctness verification, runtime performance testing and evaluation of side-channel attack resistance through the **TVLA (Test Vector Leakage Assessment)** methodology. In addition, the project generates simulated hardware metrics.
 
-## Características
+## Features
 
-1. **Verificación de Correctitud**: Asegura que los tres algoritmos producen el mismo resultado frente a una exponenciación estándar.
-2. **Benchmarking de Tiempos**: Mide el tiempo de ejecución en múltiples iteraciones (ej. 100 y 1000 iteraciones) generando gráficos comparativos.
-3. **Análisis TVLA (Timing y Operacional)**: 
-   - Realiza el test TVLA basado en tiempo para detectar posibles fugas de información.
-   - Realiza un test TVLA operacional evaluando secuencias de operaciones internas (como multiplicaciones y elevaciones al cuadrado).
-4. **Métricas de Hardware Simuladas**: Genera visualizaciones sobre el comportamiento en hardware para atributos como frecuencia, energía, ciclos e IPC.
+1. **Correctness Verification**: Ensures that the three algorithms produce the same result as a standard exponentiation.
+2. **Timing Benchmarking**: Measures execution time over multiple iterations (e.g. 100 and 1000 iterations), generating comparative plots.
+3. **TVLA Analysis (Timing and Operational)**:
+   - Runs the timing-based TVLA test to detect potential information leakage.
+   - Runs an operational TVLA test evaluating internal operation sequences (such as multiplications and squarings).
+4. **Simulated Hardware Metrics**: Generates visualizations of hardware behavior for attributes such as frequency, energy, cycles and IPC.
 
-## Requisitos
+## Requirements
 
-El proyecto requiere **Python 3** y las siguientes bibliotecas, las cuales están listadas en el `requirements.txt`:
-- `gmpy2` (para aritmética de precisión múltiple)
+The project requires **Python 3** and the following libraries, which are listed in `requirements.txt`:
+- `gmpy2` (for multiple-precision arithmetic)
 - `numpy`
 - `matplotlib`
 - `scipy`
 - `psutil`
 
-## Instalación y Configuración
+## Installation and Setup
 
-Se recomienda utilizar un entorno virtual (`.venv`) para instalar las dependencias de
-manera aislada.
+Using a virtual environment (`.venv`) is recommended to install the dependencies in
+isolation.
 
 **Linux / macOS:**
 ```bash
@@ -54,22 +54,22 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Ejecución
+## Execution
 
-Para ejecutar todas las pruebas, evaluaciones de seguridad y generar los gráficos, simplemente ejecuta el archivo principal dentro del entorno virtual:
+To run all the tests and security evaluations and generate the plots, simply run the main file inside the virtual environment:
 
 ```bash
 python main.py
 ```
 
-## Salida del Programa
+## Program Output
 
-El script mostrará en la consola si los algoritmos pasan o fallan el umbral estandarizado del TVLA ($|t| \le 4.5$). 
+The script prints to the console whether the algorithms pass or fail the standard TVLA threshold ($|t| \le 4.5$).
 
-Además, generará varios archivos de imagen (gráficos) en la carpeta del proyecto:
-- `tiempo_100runs.png` / `tiempo_1000runs.png`: Comparación de tiempos de ejecución.
-- `freq.png`: Simulación de frecuencia.
-- `acyc.png`: Simulación de ciclos.
-- `ipc.png`: Simulación de instrucciones por ciclo (IPC).
-- `energy.png`: Simulación de consumo energético.
-- `temp.png`: Simulación de temperatura.
+It also generates several image files (plots) in the project folder:
+- `tiempo_100runs.png` / `tiempo_1000runs.png`: Execution time comparison.
+- `freq.png`: Frequency simulation.
+- `acyc.png`: Cycle simulation.
+- `ipc.png`: Instructions per cycle (IPC) simulation.
+- `energy.png`: Energy consumption simulation.
+- `temp.png`: Temperature simulation.

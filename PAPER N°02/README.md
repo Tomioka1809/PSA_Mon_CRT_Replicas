@@ -1,26 +1,26 @@
 # RSR Protection and Fault Injection Simulation
 
-Este proyecto implementa y evalúa técnicas de protección contra inyección de fallos, específicamente simulando el comportamiento de Redundant Shift Registers (RSR) para proteger operaciones criptográficas. Además, incluye herramientas para la evaluación de fugas de información a través de TVLA (Test Vector Leakage Assessment).
+This project implements and evaluates protection techniques against fault injection, specifically simulating the behavior of Redundant Shift Registers (RSR) to protect cryptographic operations. It also includes tools for assessing information leakage through TVLA (Test Vector Leakage Assessment).
 
-## Características Principales
+## Main Features
 
-*   **Operaciones Modulares**: Implementación de versiones protegidas y no protegidas de multiplicación modular y exponenciación modular.
-*   **Criptografía Asimétrica**: Funciones de simulación para RSA-CRT con y sin protección.
-*   **Criptografía Post-Cuántica (NTT)**: Implementación de la Transformada Teórica de Números (Number Theoretic Transform) utilizada en esquemas post-cuánticos como Kyber, incluyendo versiones protegidas.
-*   **Evaluación TVLA**: Generación de trazas sintéticas y aplicación del Test de Welch (t-test) para evaluar la resistencia contra análisis de canal lateral (Side-Channel Analysis).
-*   **Simulación de Inyección de Fallos**: Evaluación de la robustez de las operaciones protegidas frente a inyecciones de fallos aleatorios (bit-flips).
-*   **Visualización**: Generación automática de gráficos TVLA (`tvla_plots.png`) y mapas de calor (heatmaps) de inyección de fallos (`fault_heatmaps.png`).
+*   **Modular Operations**: Implementation of protected and unprotected versions of modular multiplication and modular exponentiation.
+*   **Asymmetric Cryptography**: Simulation functions for RSA-CRT with and without protection.
+*   **Post-Quantum Cryptography (NTT)**: Implementation of the Number Theoretic Transform used in post-quantum schemes such as Kyber, including protected versions.
+*   **TVLA Evaluation**: Generation of synthetic traces and application of Welch's t-test to assess resistance against Side-Channel Analysis.
+*   **Fault Injection Simulation**: Evaluation of the robustness of the protected operations against random fault injections (bit-flips).
+*   **Visualization**: Automatic generation of TVLA plots (`tvla_plots.png`) and fault injection heatmaps (`fault_heatmaps.png`).
 
-## Requisitos
+## Requirements
 
-El proyecto requiere Python 3 y las siguientes dependencias:
+The project requires Python 3 and the following dependencies:
 - `numpy`
 - `gmpy2`
 - `matplotlib`
 
-## Instalación
+## Installation
 
-Se recomienda usar un entorno virtual (`.venv`), aunque es opcional.
+Using a virtual environment (`.venv`) is recommended, though optional.
 
 **Linux / macOS:**
 ```bash
@@ -43,29 +43,29 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Uso
+## Usage
 
-El punto de entrada principal del proyecto es `main.py`. Al ejecutar este script, se realizarán las siguientes acciones de forma secuencial:
+The main entry point of the project is `main.py`. Running this script performs the following actions in sequence:
 
-1.  **Verificación de Correctitud**: Comprueba que las operaciones protegidas y no protegidas (NTT, Mod Op, Mod Mult, Mod Exp, RSA-CRT) produzcan los mismos resultados.
-2.  **Evaluación TVLA**: Simula trazas de consumo/emisión y ejecuta el análisis TVLA, guardando los resultados en `tvla_plots.png`.
-3.  **Simulación de Inyección de Fallos**: Realiza miles de pruebas inyectando fallos aleatorios para cuantificar el porcentaje de reducción de fallos al usar la protección.
-4.  **Generación de Mapas de Calor**: Genera mapas de calor visuales (`fault_heatmaps.png`) que muestran la probabilidad de fallo en función de la duración y el momento de inicio del "glitch" (fallo inducido).
+1.  **Correctness Verification**: Checks that the protected and unprotected operations (NTT, Mod Op, Mod Mult, Mod Exp, RSA-CRT) produce the same results.
+2.  **TVLA Evaluation**: Simulates power/emission traces and runs the TVLA analysis, saving the results to `tvla_plots.png`.
+3.  **Fault Injection Simulation**: Runs thousands of tests injecting random faults to quantify the percentage of fault reduction achieved by the protection.
+4.  **Heatmap Generation**: Generates visual heatmaps (`fault_heatmaps.png`) showing the fault probability as a function of the duration and start time of the induced glitch.
 
-Para ejecutar todo el conjunto de pruebas:
+To run the full test suite:
 
 ```bash
 python main.py
 ```
 
-## Estructura del Proyecto
+## Project Structure
 
-- `main.py`: Script principal que orquesta todas las pruebas y simulaciones.
-- `operations.py`: Implementación de las operaciones matemáticas base (protegidas y no protegidas).
-- `rsa_crt.py`: Implementación de firma y verificación RSA-CRT.
-- `ntt.py`: Implementación de la Number Theoretic Transform.
-- `rsr_core.py`: Lógica principal del Redundant Shift Register, incluyendo votación mayoritaria y división aleatoria.
-- `fault_injection.py`: Utilidades para corromper valores y simular inyección de fallos durante las operaciones.
-- `tvla.py`: Generación de trazas sintéticas, interpolación y test de Welch para la evaluación de fugas.
-- `plots.py`: Herramientas para graficar los resultados de TVLA.
-- `heatmaps.py`: Generación de los mapas de calor de inyección de fallos.
+- `main.py`: Main script orchestrating all tests and simulations.
+- `operations.py`: Implementation of the base mathematical operations (protected and unprotected).
+- `rsa_crt.py`: RSA-CRT signature and verification implementation.
+- `ntt.py`: Number Theoretic Transform implementation.
+- `rsr_core.py`: Core Redundant Shift Register logic, including majority voting and random splitting.
+- `fault_injection.py`: Utilities for corrupting values and simulating fault injection during operations.
+- `tvla.py`: Synthetic trace generation, interpolation and Welch's t-test for leakage assessment.
+- `plots.py`: Tools for plotting the TVLA results.
+- `heatmaps.py`: Generation of the fault injection heatmaps.
